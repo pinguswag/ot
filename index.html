@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium PT OT Resource Hub | 프리미엄 PT 오티 리소스 허브</title>
+    <!-- 고급 폰트 (Pretendard & Outfit) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --accent-blue: #3182f6;
+            --accent-indigo: #6366f1;
+            --accent-emerald: #10b981;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-glow: rgba(49, 130, 246, 0.15);
+            --card-glow-emerald: rgba(16, 185, 129, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 아름다운 오로라 배경 효과 */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(49, 130, 246, 0.12) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 100%);
+            top: -200px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(49, 130, 246, 0.02) 50%, transparent 100%);
+            bottom: -150px;
+            left: -150px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 24px 60px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 헤더 섹션 */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 99px;
+            background: rgba(49, 130, 246, 0.1);
+            border: 1px solid rgba(49, 130, 246, 0.25);
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Outfit', 'Pretendard', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 40%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 540px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* 그리드 레이아웃 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        /* 프리미엄 글래스모피즘 카드 */
+        .card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card-blue {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+        }
+
+        .card-emerald {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+        }
+
+        /* 카드 호버 효과 */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 28px;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.15);
+            background-color: rgba(30, 41, 59, 0.6);
+        }
+
+        .card-blue:hover {
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 40px 0 var(--card-glow);
+        }
+
+        .card-emerald:hover {
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 40px 0 var(--card-glow-emerald);
+        }
+
+        .card-top {
+            margin-bottom: 40px;
+        }
+
+        /* 카드 아이콘 */
+        .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 28px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-blue .icon-wrapper {
+            background: rgba(49, 130, 246, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(49, 130, 246, 0.2);
+        }
+
+        .card-emerald .icon-wrapper {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .card:hover .icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .card-blue:hover h2 {
+            color: var(--accent-blue);
+        }
+
+        .card-emerald:hover h2 {
+            color: var(--accent-emerald);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* 인터랙티브 목록 미리보기 */
+        .preview-list {
+            margin-top: 20px;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .preview-list li {
+            font-size: 0.85rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .preview-list li::before {
+            content: '•';
+            color: var(--accent-indigo);
+            font-weight: bold;
+        }
+
+        .card-emerald .preview-list li::before {
+            color: var(--accent-emerald);
+        }
+
+        /* 버튼 및 링크 화살표 */
+        .card-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .card-blue .card-action {
+            color: var(--accent-blue);
+        }
+
+        .card-emerald .card-action {
+            color: var(--accent-emerald);
+        }
+
+        .arrow {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover .arrow {
+            transform: translateX(6px);
+        }
+
+        /* 하단 카피라이트 */
+        footer {
+            text-align: center;
+            color: rgba(148, 163, 184, 0.4);
+            font-size: 0.85rem;
+            padding-bottom: 40px;
+            font-weight: 500;
+        }
+
+        /* 애니메이션 키프레임 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 모바일 대응 반응형 디자인 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px 30px;
+            }
+
+            header {
+                margin-bottom: 40px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .card {
+                padding: 30px;
+            }
+
+            .icon-wrapper {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 상단 헤더 -->
+        <header>
+            <div class="badge">PT OT Hub</div>
+            <h1>Premium PT OT Resource</h1>
+            <p>체계적이고 부상 없는 트레이닝 성장을 돕기 위한 프리미엄 오티(OT) 평가 진단 및 가이드라인 허브입니다.</p>
+        </header>
+
+        <!-- 카드 그리드 링크 -->
+        <div class="grid">
+            <!-- 1. PT 오티 평가 & 상담 체크리스트 -->
+            <a href="./pt-ot-checklist.html" class="card card-blue">
+                <div class="card-top">
+                    <div class="icon-wrapper">📋</div>
+                    <h2>PT 오티 진단 & 평가지</h2>
+                    <p>인바디 기반 영양 설계, 유지 칼로리 자동 계산기, 3대 대동성 평가 점수 기록 및 카톡 자동 피드백 요약 대시보드.</p>
+                    <ul class="preview-list">
+                        <li>인바디 정보 & 기초 대사량 계산</li>
+                        <li>오버헤드 스쿼트 / 토 터치 / 월 엔젤 평가</li>
+                        <li>원인별 솔루션 자동 제공 및 결과 카톡 피드백 복사</li>
+                    </ul>
+                </div>
+                <div class="card-action">
+                    진단 대시보드 바로가기 <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <!-- 2. PT 활성화 전략 가이드라인 -->
+            <a href="./pt-strategy.html" class="card card-emerald">
+                <div class="card-top">
+                    <div class="icon-wrapper">🏋️‍♂️</div>
+                    <h2>PT 활성화 전략 가이드라인</h2>
+                    <p>움직임 엑스레이를 바탕으로 한 7대 움직임 교정 원리, 복압 호흡 4단계 교육안, 라운드숄더 및 관절 부상 방지 대책 가이드.</p>
+                    <ul class="preview-list">
+                        <li>식단(Diet) 및 지속 가능한 방향성</li>
+                        <li>복압 호흡(IAP) 4단계 지도 매뉴얼</li>
+                        <li>오티 전용 회원 상담 멘트 및 핵심 대화 팁</li>
+                    </ul>
+                </div>
+                <div class="card-action">
+                    전략 가이드북 바로가기 <span class="arrow">→</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 하단 푸터 -->
+    <footer>
+        &copy; 2026 PT OT Premium System. All rights reserved.
+    </footer>
+
+</body>
+</html>
