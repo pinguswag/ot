@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT 활성화 전략 가이드라인</title>
+    <!-- 고급스러운 폰트 (Pretendard) 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            /* 토스 스타일 컬러 팔레트 */
+            --bg-color: #f2f4f6; /* 부드러운 회색 배경 */
+            --card-bg: #ffffff;
+            --text-main: #191f28; /* 아주 진한 회색 (블랙에 가까움) */
+            --text-sub: #8b95a1; /* 부드러운 회색 (설명 텍스트) */
+            --point-color: #3182f6; /* 토스 블루 */
+            --point-bg: #e8f3ff; /* 포인트 컬러의 아주 연한 배경 */
+            --danger-color: #f04452; /* 토스 레드 (경고) */
+            --danger-bg: #fee5e7; /* 토스 레드 배경 */
+            --border-radius: 24px; /* 토스 특유의 둥근 모서리 */
+            --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px; /* 토스는 보통 폭을 조금 좁게 써서 집중도를 높임 */
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: left; /* 토스는 주로 좌측 정렬을 선호 */
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 60px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--shadow-subtle);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .card.animate {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Icon Headers for Cards */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background-color: var(--point-bg);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+        }
+        .icon-box.green { background-color: #e5fbee; }
+        .icon-box.blue { background-color: var(--point-bg); }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        
+        /* Lists */
+        ul {
+            list-style: none;
+        }
+        ul li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 12px;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+        ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 6px;
+            height: 6px;
+            background-color: var(--point-color);
+            border-radius: 50%;
+        }
+        .highlight {
+            color: var(--point-color);
+            font-weight: 700;
+        }
+        
+        /* Step Container for Breathing */
+        .step-container {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .step {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .step-num {
+            background: var(--point-color);
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            min-width: 28px;
+            height: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .step-content strong {
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            font-size: 1.05rem;
+        }
+        .step-content {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        /* OT Assessment Specific */
+        .ot-method {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .problem-box {
+            background: var(--danger-bg);
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .problem-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--danger-color);
+        }
+        .problem-title {
+            color: var(--danger-color);
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .problem-title::before {
+            content: '🚨';
+            font-size: 1.1rem;
+        }
+        .cause-text {
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .solution {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--point-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .solution::before {
+            content: '💡';
+        }
+
+        /* Quote Tip */
+        .quote-box {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            margin-top: 60px;
+            opacity: 0;
+            box-shadow: var(--shadow-subtle);
+        }
+        .quote-box.animate {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .quote-box p {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        .quote-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2rem; }
+            .container { padding: 40px 20px; }
+            .card { padding: 24px; }
+            .quote-box { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 헤더 섹션 -->
+    <header class="hero">
+        <h1>PT 활성화 전략</h1>
+        <p>운동을 통해 아프지 않고 건강한 몸을 만듭니다.</p>
+    </header>
+
+    <!-- 방법론 섹션 -->
+    <h2 class="section-title">방법 (Method)</h2>
+    <div class="grid-2">
+        <div class="card scroll-anim">
+            <div class="card-header">
+                <div class="icon-box green">🥗</div>
+                <h3>식단 (Diet)</h3>
+            </div>
+            <ul>
+                <li>인바디 분석을 통해 <strong>유지 칼로리 추정</strong></li>
+                <li>일시적인 다이어트가 아닌 <strong>지속 가능한 식단 방향성</strong> 추구</li>
+            </ul>
+        </div>
+        <div class="card scroll-anim">
+            <div class="card-header">
+                <div class="icon-box blue">🏋️‍♂️</div>
+                <h3>운동 (Exercise)</h3>
+            </div>
+            <p style="color:var(--text-sub); margin-bottom:12px; font-weight:500;">7가지 움직임을 토대로 약한 패턴 강화</p>
+            <ul>
+                <li>수직 밀기 / 수직 당기기</li>
+                <li>수평 밀기 / 수평 당기기</li>
+                <li>스쿼트 (Squat)</li>
+                <li>힌지 (Hinge)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 리코어 (핵심 철학) 섹션 -->
+    <h2 class="section-title">리코어 (Core Philosophy)</h2>
+    <div class="grid-1">
+        <div class="card scroll-anim">
+            <div class="card-header">
+                <div class="icon-box blue">🧘‍♂️</div>
+                <h3>1. 체형과 기능의 정의</h3>
+            </div>
+            <p style="color:var(--text-main); font-weight: 500; margin-bottom: 16px;">
+                모든 성장의 기본 운동 효율은 <span class="highlight">호흡, 정렬, 항중력 패턴(후면 사슬)</span> 세 가지의 안정화에 따라 극단적으로 달라집니다.
+            </p>
+            <ul>
+                <li>힘의 누수가 줄어들고, 같은 무게도 더 잘 밀고 당깁니다.</li>
+                <li>관절 스트레스 없이 근육으로 자극이 정확히 전달됩니다.</li>
+                <li>체형이 무너지지 않은 채 중량이 꾸준히 상승합니다.</li>
+            </ul>
+            <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #f2f4f6;">
+                <strong style="display:block; margin-bottom:12px; color:var(--point-color);">항중력 패턴 회복 연습</strong>
+                <ul style="margin-bottom:0;">
+                    <li><strong>기지개 켜기:</strong> 발끝-두개골-손끝이 멀어지는 느낌으로 후면 사슬 깨우기</li>
+                    <li><strong>매달리기:</strong> 손 고정 후 발이 멀어지는 구조로 견갑/흉추 정렬 회복</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card scroll-anim">
+            <div class="card-header">
+                <div class="icon-box blue">😮‍💨</div>
+                <h3>2. 체형을 잡는 비밀: 복압 호흡</h3>
+            </div>
+            <p style="color:var(--text-main); font-weight: 500; margin-bottom: 16px;">
+                복압은 허리를 대신하여 버티는 강력한 <span class="highlight">자연 에어백</span>입니다. 
+                핵심은 "빠르게"가 아닌 "천천히, 길게, 깊게" 들이마시는 것입니다.
+            </p>
+            <div class="step-container">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <strong>누워서 하복부 호흡 (기초)</strong>
+                        가슴은 고정하고 배만 천천히 길게 부풀립니다. (기본 횡격막 호흡)
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <strong>배 위에 무게 올려 인지 강화</strong>
+                        이불, 원판 등을 올리고 무게를 밀어올리며 촉각적으로 학습합니다.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <strong>밴드로 360도 확장 감각 만들기</strong>
+                        세라밴드를 묶고 앞/옆/뒤 전체가 벌어지는 느낌으로 교정합니다.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <strong>서서 배 뒤쪽까지 공기 넣기 (실전)</strong>
+                        몸을 둥글게 말고 숨을 쉬어 배 뒤쪽까지 확장. 스쿼트/데드립 체간 흔들림 방지.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card scroll-anim">
+            <div class="card-header">
+                <div class="icon-box blue">🛡️</div>
+                <h3>3. 부상 없는 근비대의 조건</h3>
+            </div>
+            <p style="color:var(--text-sub); font-weight: 500;">
+                초보자 시절 잘못된 패턴을 방치하면 중량이 오를 때 통증이 폭발합니다. <br><br>
+                결론적으로, 부상 없는 근비대는 <strong style="color:var(--text-main);">'통제'가 먼저이고, 그 다음이 '중량'</strong>입니다. 체간이 안정되고, 관절이 아닌 근육이 온전히 무게를 받는 상태를 만들어야 합니다.
+            </p>
+        </div>
+    </div>
+
+    <!-- OT 평가 섹션 -->
+    <h2 class="section-title">OT 평가 (Assessment)</h2>
+    <div class="grid-1">
+        <!-- 평가 1 -->
+        <div class="card scroll-anim">
+            <div class="card-header">
+                <div class="icon-box blue">1️⃣</div>
+                <h3>오버헤드 스쿼트 (Overhead Squat)</h3>
+            </div>
+            <div class="ot-method">
+                <strong>측정 방법:</strong> 발은 어깨너비, 양팔을 Y자로 뻗고 팔이 안 떨어지게 깊게 앉기 (전신 스캐너)
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">상체가 과도하게 숙여지거나 뒤꿈치가 뜬다</div>
+                <div class="cause-text">원인: 발목 가동성 부족 / 종아리 타이트함</div>
+                <div class="solution">대처: 카프 스트레치. 뒤꿈치에 2.5kg 원판 깔고 진행!</div>
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">팔이 귀 옆에 있지 못하고 쏟아진다</div>
+                <div class="cause-text">원인: 광배/흉근 타이트함, 흉추 굽음</div>
+                <div class="solution">대처: 광배 폼롤링, 흉추 회전 운동</div>
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">무릎이 안쪽으로 모인다 (Knee Valgus)</div>
+                <div class="cause-text">원인: 중둔근 약화, 발 아치 무너짐</div>
+                <div class="solution">대처: 루프 밴드 스쿼트, 발가락 수건 꼬집기</div>
+            </div>
+        </div>
+
+        <!-- 평가 2 -->
+        <div class="card scroll-anim">
+            <div class="card-header">
+                <div class="icon-box blue">2️⃣</div>
+                <h3>토 터치 (Toe Touch)</h3>
+            </div>
+            <div class="ot-method">
+                <strong>측정 방법:</strong> 무릎을 완전히 펴고 목-등-허리 순으로 말며 손끝으로 발끝 터치 (힌지 패턴 필수 관문)
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">손이 정강이/무릎까지만 간다</div>
+                <div class="cause-text">원인: 햄스트링이나 종아리 심한 타이트함</div>
+                <div class="solution">대처: 엘리펀트 워크(Elephant Walk), 폼롤링</div>
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">허리가 일자로 뻣뻣하게 내려간다</div>
+                <div class="cause-text">원인: 허리 근육 과긴장, 척추 분절 능력 상실</div>
+                <div class="solution">대처: 캣카우(Cat-Cow) 스트레칭</div>
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">골반이 빠지지 않고 체중이 앞으로 쏠린다</div>
+                <div class="cause-text">원인: 체중을 뒤로 싣는 후면 사슬 인지 부족</div>
+                <div class="solution">대처: 벽 터치 힌지 연습</div>
+            </div>
+        </div>
+
+        <!-- 평가 3 -->
+        <div class="card scroll-anim">
+            <div class="card-header">
+                <div class="icon-box blue">3️⃣</div>
+                <h3>월 엔젤 (Wall Angel)</h3>
+            </div>
+            <div class="ot-method">
+                <strong>측정 방법:</strong> 벽에 몸 후면을 밀착하고 양팔 90도로 벽에 붙인 뒤 위로 밀어올리기 (코어/라운드숄더 평가)
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">팔꿈치/손등이 벽에서 떨어진다</div>
+                <div class="cause-text">원인: 가슴 근육 짧아짐, 어깨 외회전 가동성 부족</div>
+                <div class="solution">대처: 가슴 스트레칭, 쇄골 아래 마사지볼</div>
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">어깨가 귀 쪽으로 으쓱 올라간다</div>
+                <div class="cause-text">원인: 상부 승모근 과활성화, 하부 승모근 약화</div>
+                <div class="solution">대처: YTWL 운동 (특히 Y 레이즈)</div>
+            </div>
+            <div class="problem-box">
+                <div class="problem-title">허리가 꺾이며 갈비뼈가 들린다 (★중요)</div>
+                <div class="cause-text">원인: 어깨 가동성 부족을 허리 꺾음으로 보상 (코어 풀림)</div>
+                <div class="solution">대처: 360도 복압 호흡 상기. "갈비뼈 닫고 배에 공기 꽉 채운 상태까지만 올리세요!"</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OT 실전 멘트 팁 -->
+    <div class="quote-box scroll-anim">
+        <div class="quote-icon">💬</div>
+        <p>
+            "회원님, 병원에 가면 의사 선생님이 엑스레이부터 찍듯이, 저도 회원님 몸에 맞는 운동을 처방하려면 움직임 엑스레이를 찍어봐야 해요.<br><br>
+            딱 3가지만 해볼 건데, 안 되는 동작이 있어도 전혀 실망하실 필요 없습니다. <br>
+            <strong style="color:var(--point-color); margin-top:10px; display:inline-block;">그걸 찾아내서 아프지 않게 고쳐드리는 게 제 역할이니까요!</strong>"
+        </p>
+    </div>
+
+</div>
+
+<script>
+    // 스크롤 시 카드가 나타나는 애니메이션
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-anim').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+
+</body>
+</html>

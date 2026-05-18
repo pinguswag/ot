@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT 오티 평가 & 상담 체크리스트</title>
+    <!-- 고급스러운 폰트 (Pretendard) 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            /* 토스 및 프리미엄 피트니스 스타일 컬러 팔레트 */
+            --bg-color: #f8fafc; /* 부드러운 화이트 그레이 */
+            --card-bg: #ffffff;
+            --text-main: #0f172a; /* 아주 깊은 남색 계열 블랙 */
+            --text-sub: #64748b; /* 슬레이트 그레이 */
+            --point-color: #3182f6; /* 토스 블루 */
+            --point-bg: #e8f3ff;
+            --success-color: #10b981; /* 에메랄드 그린 */
+            --success-bg: #e6fcf5;
+            --danger-color: #f04452; /* 토스 레드 (경고) */
+            --danger-bg: #fee5e7;
+            --border-color: #e2e8f0;
+            --border-radius: 16px;
+            --shadow-subtle: 0 4px 20px rgba(15, 23, 42, 0.03);
+            --shadow-hover: 0 10px 30px rgba(49, 130, 246, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 100px;
+        }
+
+        /* Container & A4 Optimization on Screen */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Action Panel (Sticky Top on Web) */
+        .action-panel {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 16px 24px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .action-title {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background-color: var(--point-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #1b64d6;
+            transform: translateY(-1px);
+        }
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #0d9488;
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--text-sub);
+        }
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* Title Card */
+        .header-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-subtle);
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .main-title h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+        .main-title p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+        .badge {
+            background-color: var(--point-bg);
+            color: var(--point-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 99px;
+            text-transform: uppercase;
+        }
+
+        /* Profile Inputs Grid */
+        .grid-profile {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+        .input-group input, .input-group select {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            outline: none;
+            color: var(--text-main);
+            background-color: #f8fafc;
+            transition: all 0.2s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--point-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.1);
+        }
+
+        /* Section Layouts */
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 35px 0 16px 0;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 8px;
+        }
+        .section-title span {
+            font-size: 1rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        /* Cards Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-subtle);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+        .icon-box {
+            width: 36px;
+            height: 36px;
+            background-color: var(--point-bg);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+        .icon-box.green { background-color: var(--success-bg); }
+        .icon-box.blue { background-color: var(--point-bg); }
+        .icon-box.red { background-color: var(--danger-bg); }
+
+        .card h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* Checklist Styles */
+        .checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .checklist li input[type="checkbox"] {
+            margin-top: 4px;
+            min-width: 16px;
+            min-height: 16px;
+            cursor: pointer;
+        }
+        .checklist li strong {
+            color: var(--point-color);
+        }
+
+        /* Inbody & Diet Calculator Styles */
+        .calc-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            background-color: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        .calc-result {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .calc-result span {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .calc-result strong {
+            font-size: 1.05rem;
+            color: var(--point-color);
+            font-weight: 800;
+        }
+        .calc-result.highlight-result strong {
+            color: var(--success-color);
+        }
+        .text-area-input {
+            width: 100%;
+            height: 90px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            resize: none;
+            outline: none;
+            background-color: #fff;
+        }
+        .text-area-input:focus {
+            border-color: var(--point-color);
+        }
+
+        /* Core Philosophy Checklists */
+        .philosophies {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .philo-card {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+        .philo-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .philo-subtext {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        /* Assessment Card Styles */
+        .assessment-card {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-subtle);
+        }
+        .assess-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .assess-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .assess-title h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .assess-method {
+            background-color: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-bottom: 16px;
+            border-left: 3px solid var(--point-color);
+        }
+
+        /* Score Selector (Good, Fair, Poor) */
+        .score-selector {
+            display: flex;
+            gap: 8px;
+        }
+        .score-btn {
+            padding: 8px 16px;
+            border-radius: 99px;
+            border: 1.5px solid var(--border-color);
+            background: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-sub);
+        }
+        .score-btn[data-score="3"]:hover, .score-btn[data-score="3"].active {
+            background-color: var(--success-bg);
+            border-color: var(--success-color);
+            color: var(--success-color);
+        }
+        .score-btn[data-score="2"]:hover, .score-btn[data-score="2"].active {
+            background-color: #fffbeb;
+            border-color: #f59e0b;
+            color: #d97706;
+        }
+        .score-btn[data-score="1"]:hover, .score-btn[data-score="1"].active {
+            background-color: var(--danger-bg);
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        /* Problem-Solution interactive boxes */
+        .problems-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .problem-item {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: white;
+            transition: all 0.2s;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .problem-item.active {
+            border-color: var(--danger-color);
+            background-color: var(--danger-bg);
+        }
+        .prob-checkbox {
+            margin-top: 4px;
+        }
+        .prob-body {
+            flex: 1;
+        }
+        .prob-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .problem-item.active .prob-title {
+            color: var(--danger-color);
+        }
+        .prob-cause {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .prob-sol {
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--point-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px dashed var(--point-color);
+        }
+        .problem-item.active .prob-sol {
+            background: white;
+        }
+
+        /* Session & Plan */
+        .plan-summary-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-subtle);
+            margin-top: 30px;
+        }
+        .score-display-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f8fafc;
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+        }
+        .score-display-panel h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+        .score-nums {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .score-num-big {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--point-color);
+        }
+        .score-grade {
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 99px;
+            background: white;
+            border: 1px solid var(--border-color);
+        }
+        .score-grade.excellent {
+            background-color: var(--success-bg);
+            color: var(--success-color);
+            border-color: var(--success-color);
+        }
+        .score-grade.fair {
+            background-color: #fffbeb;
+            color: #d97706;
+            border-color: #f59e0b;
+        }
+        .score-grade.poor {
+            background-color: var(--danger-bg);
+            color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+
+        /* OT Script Tip */
+        .script-tip {
+            background: var(--point-bg);
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 600;
+            line-height: 1.6;
+            margin-top: 24px;
+            border-left: 4px solid var(--point-color);
+        }
+
+        /* Page Break for Printing */
+        .page-break {
+            margin-top: 40px;
+        }
+
+        }
+
+        /* Custom Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeIn 0.2s ease-out;
+        }
+        .modal-content {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            padding: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal-body p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+        }
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .btn-cancel {
+            background-color: #f1f5f9;
+            color: var(--text-sub);
+        }
+        .btn-cancel:hover {
+            background-color: #e2e8f0;
+        }
+        .btn-confirm-reset {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        .btn-confirm-reset:hover {
+            background-color: #dc2626;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+                font-size: 10.5pt !important;
+                padding-bottom: 0 !important;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always !important;
+                margin-top: 0 !important;
+                padding-top: 20px !important;
+            }
+            .card, .header-card, .assessment-card, .plan-summary-card, .philo-card {
+                box-shadow: none !important;
+                border: 1px solid #94a3b8 !important;
+                background-color: white !important;
+                border-radius: 8px !important;
+                padding: 15px !important;
+                margin-bottom: 12px !important;
+                page-break-inside: avoid !important;
+            }
+            .calc-box {
+                background-color: #f1f5f9 !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 8px !important;
+                gap: 8px !important;
+            }
+            .calc-result {
+                background-color: white !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 6px !important;
+            }
+            input, select, textarea {
+                border: none !important;
+                border-bottom: 1px solid #000 !important;
+                background-color: transparent !important;
+                border-radius: 0 !important;
+                padding: 2px !important;
+                color: black !important;
+                box-shadow: none !important;
+            }
+            .input-group input, .input-group select {
+                background-color: transparent !important;
+            }
+            .score-btn {
+                border: 1px solid #475569 !important;
+                background: white !important;
+                color: black !important;
+            }
+            .score-btn.active {
+                background-color: #e2e8f0 !important;
+                font-weight: 800 !important;
+                border: 2px solid black !important;
+            }
+            .problem-item {
+                border: 1px solid #cbd5e1 !important;
+                background: white !important;
+                padding: 10px !important;
+            }
+            .problem-item.active {
+                border: 1.5px solid #ef4444 !important;
+                background: #fef2f2 !important;
+            }
+            .prob-sol {
+                background: #f8fafc !important;
+                border: 1px dashed #3b82f6 !important;
+                color: #2563eb !important;
+            }
+            .score-display-panel {
+                background-color: #f1f5f9 !important;
+                border: 1px solid #94a3b8 !important;
+                padding: 12px !important;
+            }
+            .score-num-big {
+                color: black !important;
+            }
+            .script-tip {
+                background-color: #eff6ff !important;
+                border: 1px solid #bfdbfe !important;
+                border-left: 4px solid #2563eb !important;
+                color: black !important;
+            }
+            /* Checkbox style override in print */
+            input[type="checkbox"] {
+                appearance: none;
+                -webkit-appearance: none;
+                width: 14px;
+                height: 14px;
+                border: 1px solid black !important;
+                border-radius: 2px;
+                display: inline-block;
+                position: relative;
+                background: white !important;
+            }
+            input[type="checkbox"]:checked::after {
+                content: '✔';
+                position: absolute;
+                font-size: 10px;
+                font-weight: 900;
+                top: -2px;
+                left: 1px;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Custom Reset Confirm Modal -->
+<div id="resetModal" class="modal-overlay no-print" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>⚠️ 진단 초기화</h3>
+        </div>
+        <div class="modal-body">
+            <p>작성 중인 모든 인바디 정보, 식단 분석, 3대 움직임 평가 결과가 완전히 삭제됩니다. 정말 초기화하시겠습니까?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn btn-cancel" onclick="closeResetModal()">취소</button>
+            <button class="modal-btn btn-confirm-reset" onclick="executeReset()">초기화하기</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Web 전용 제어 액션 패널 -->
+    <div class="action-panel no-print">
+        <div class="action-title">
+            <span>📋</span>
+            <strong>PT 오티(OT) 평가 & 진단 대시보드</strong>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-secondary" onclick="resetForm()">🔄 초기화</button>
+            <button class="btn btn-success" onclick="copyFeedbackSummary()">💬 카톡 피드백 복사</button>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ A4 인쇄하기</button>
+        </div>
+    </div>
+
+    <!-- 헤더 카드 (회원 정보) -->
+    <div class="header-card">
+        <div class="header-top">
+            <div class="main-title">
+                <h1>PT 오티 진단 & 가동성 평가지</h1>
+                <p>움직임 엑스레이를 통해 부상 없이 건강한 성장을 처방합니다.</p>
+            </div>
+            <span class="badge">Orientation Sheet</span>
+        </div>
+
+        <div class="grid-profile">
+            <div class="input-group">
+                <label for="memberName">회원명</label>
+                <input type="text" id="memberName" placeholder="이름 입력" oninput="calculateNutrition()">
+            </div>
+            <div class="input-group">
+                <label for="otDate">상담일</label>
+                <input type="date" id="otDate">
+            </div>
+            <div class="input-group">
+                <label for="age">연령 (세)</label>
+                <input type="number" id="age" value="30" oninput="calculateNutrition()">
+            </div>
+            <div class="input-group">
+                <label for="gender">성별</label>
+                <select id="gender" onchange="calculateNutrition()">
+                    <option value="male">남성</option>
+                    <option value="female" selected>여성</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="grid-profile" style="margin-top: 14px;">
+            <div class="input-group">
+                <label for="height">신장 (cm)</label>
+                <input type="number" id="height" value="163" oninput="calculateNutrition()">
+            </div>
+            <div class="input-group">
+                <label for="weight">체중 (kg)</label>
+                <input type="number" id="weight" value="60" oninput="calculateNutrition()">
+            </div>
+            <div class="input-group">
+                <label for="muscle">골격근량 (kg)</label>
+                <input type="number" id="muscle" value="23" oninput="calculateNutrition()">
+            </div>
+            <div class="input-group">
+                <label for="fatPercent">체지방률 (%)</label>
+                <input type="number" id="fatPercent" value="30" oninput="calculateNutrition()">
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. 방법론: 식단 & 운동 방향성 -->
+    <h2 class="section-title">1. 식단 및 운동 방향성 설정 <span>Diet & Exercise Setup</span></h2>
+    <div class="grid-2">
+        <!-- 식단 진단 카드 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon-box green">🥗</div>
+                <h3>지속 가능한 식단 가이드</h3>
+            </div>
+            <div class="input-group" style="margin-bottom: 12px;">
+                <label for="activity">평소 활동량</label>
+                <select id="activity" onchange="calculateNutrition()">
+                    <option value="1.2">거의 없음 (좌식 생활)</option>
+                    <option value="1.375" selected>보통 (주 1~3회 운동)</option>
+                    <option value="1.55">활동적 (주 3~5회 많은 활동)</option>
+                </select>
+            </div>
+            
+            <div class="calc-box">
+                <div class="calc-result">
+                    <span>기초대사량</span>
+                    <strong id="bmrValue">1,310</strong><span>kcal</span>
+                </div>
+                <div class="calc-result">
+                    <span>유지 칼로리</span>
+                    <strong id="tdeeValue">1,801</strong><span>kcal</span>
+                </div>
+                <div class="calc-result highlight-result">
+                    <span>목표 칼로리</span>
+                    <strong id="dietCalValue">1,350</strong><span>kcal</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="dietDirection">식단 실천 방향성</label>
+                <textarea id="dietDirection" class="text-area-input">인바디 분석 결과, 급격한 절식이 아닌 지속 가능한 하루 목표 약 1,350~1,400kcal 섭취를 지향합니다. 탄수화물, 단백질, 지방을 균형 있게 섭취하고 끼니 간격과 규칙성에 집중하세요.</textarea>
+            </div>
+        </div>
+
+        <!-- 운동 방향성 카드 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon-box blue">🏋️‍♂️</div>
+                <h3>7대 기본 움직임 체크</h3>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-sub); margin-bottom: 12px; font-weight: 600;">오늘 평가 및 교정이 시급한 주요 패턴을 선택해 주세요.</p>
+            <ul class="checklist" style="margin-bottom: 12px;">
+                <li><label><input type="checkbox" id="move_squat" checked> <strong>스쿼트 (Squat)</strong>: 엉덩이-골반 깊은 앉기</label></li>
+                <li><label><input type="checkbox" id="move_hinge" checked> <strong>힙힌지 (Hinge)</strong>: 후면 사슬 중심 힙 힌지</label></li>
+                <li><label><input type="checkbox" id="move_lunge"> <strong>런지 (Lunge)</strong>: 단일 다리 안정성 및 정렬</label></li>
+                <li><label><input type="checkbox" id="move_vpush"> <strong>수직 밀기 (V-Push)</strong>: 어깨/흉추 정렬</label></li>
+                <li><label><input type="checkbox" id="move_vpull"> <strong>수직 당기기 (V-Pull)</strong>: 광배근 및 견갑 통제</label></li>
+                <li><label><input type="checkbox" id="move_hpush"> <strong>수평 밀기 (H-Push)</strong>: 가슴/체간 안정화</label></li>
+                <li><label><input type="checkbox" id="move_hpull"> <strong>수평 당기기 (H-Pull)</strong>: 등 중하부 견갑 후인</label></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. 리코어 및 호흡 인지 -->
+    <h2 class="section-title">2. 리코어(Core) 및 호흡 인지 평가 <span>Core & Breathing Check</span></h2>
+    <div class="philosophies">
+        <div class="philo-card">
+            <div class="philo-title">
+                <span>🧘‍♂️</span>
+                <strong>체형과 기능의 기초: 항중력 패턴 회복</strong>
+            </div>
+            <p class="philo-subtext">모든 웨이트 트레이닝의 토대는 호흡, 척추 정렬, 후면 사슬(항중력근) 안정화입니다. 힘의 누수와 관절 스트레스를 예방합니다.</p>
+            <ul class="checklist">
+                <li><label><input type="checkbox" id="core_stretch"> <strong>기지개 켜기 인지</strong>: 발끝 - 두개골 - 손끝이 늘어나며 후면 사슬을 깨우는 정렬 감각 유도</label></li>
+                <li><label><input type="checkbox" id="core_hang"> <strong>매달리기 인지</strong>: 손을 고정하고 골반을 멀리 보내어 견갑대와 흉추 주변부 압박 해소</label></li>
+            </ul>
+        </div>
+
+        <div class="philo-card">
+            <div class="philo-title">
+                <span>😮‍💨</span>
+                <strong>체간을 잡는 복압 호흡(Intra-Abdominal Pressure) 지도</strong>
+            </div>
+            <p class="philo-subtext">복압은 척추를 대변해 안정성을 채워주는 천연 에어백입니다. 천천히, 길게, 깊은 횡격막 자극이 핵심입니다.</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px;">
+                <ul class="checklist">
+                    <li><label><input type="checkbox" id="breath_step1"> <strong>1단계 (누워 하복부)</strong> 가슴 통제 후 하복부 중심 팽창</label></li>
+                    <li><label><input type="checkbox" id="breath_step2"> <strong>2단계 (배 위 무게)</strong> 원판을 올려 저항하며 촉각 인지</label></li>
+                </ul>
+                <ul class="checklist">
+                    <li><label><input type="checkbox" id="breath_step3"> <strong>3단계 (밴드 360도)</strong> 앞/옆/뒤 전체가 팽팽해지도록 유도</label></li>
+                    <li><label><input type="checkbox" id="breath_step4"> <strong>4단계 (서서 후방 배)</strong> 둥근 등에서 뒤쪽까지 꽉 채우기</label></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 페이지 분할선 (인쇄 시 여기서 2페이지로 넘어감) -->
+    <div class="page-break"></div>
+
+    <!-- 3. OT 움직임 평가 -->
+    <h2 class="section-title">3. 3대 핵심 움직임 상세 평가 <span>Movement Mobility Assessment</span></h2>
+    
+    <!-- 평가 1: 오버헤드 스쿼트 -->
+    <div class="assessment-card" id="assess1_card">
+        <div class="assess-header">
+            <div class="assess-title">
+                <div class="icon-box blue">1</div>
+                <h3>오버헤드 스쿼트 (Overhead Squat)</h3>
+            </div>
+            <div class="score-selector">
+                <button class="score-btn active" data-assess="1" data-score="3" onclick="setScore(1, 3)">3점 (Good)</button>
+                <button class="score-btn" data-assess="1" data-score="2" onclick="setScore(1, 2)">2점 (Fair)</button>
+                <button class="score-btn" data-assess="1" data-score="1" onclick="setScore(1, 1)">1점 (Poor)</button>
+            </div>
+        </div>
+        <div class="assess-method">
+            <strong>측정 기준:</strong> 발은 어깨너비, 양팔을 Y자로 뻗고 팔이 정면으로 쏠리지 않도록 깊게 앉아 전신 정렬 관찰
+        </div>
+        
+        <div class="problems-container">
+            <!-- 문제 1 -->
+            <div class="problem-item" id="p_1_1">
+                <input type="checkbox" class="prob-checkbox" id="cb_1_1" onchange="toggleProblem(1, 1)">
+                <div class="prob-body">
+                    <div class="prob-title">상체가 과도하게 숙여지거나 뒤꿈치가 들림</div>
+                    <div class="prob-cause">원인: 발목 관절의 배측굴곡(가동성) 부족, 종아리 뒤쪽 근육(비복근/가자미근)의 과도한 타이트함</div>
+                    <div class="prob-sol">즉각 처방: 카프 스트레칭 실시. 뒤꿈치 아래 2.5kg 원판을 받치고 재스쿼트 유도</div>
+                </div>
+            </div>
+            <!-- 문제 2 -->
+            <div class="problem-item" id="p_1_2">
+                <input type="checkbox" class="prob-checkbox" id="cb_1_2" onchange="toggleProblem(1, 2)">
+                <div class="prob-body">
+                    <div class="prob-title">팔이 귀 옆에 위치하지 못하고 앞으로 쏟아짐</div>
+                    <div class="prob-cause">원인: 광배근 및 대흉근 단축, 흉추 신전(펴짐) 가동성 결여</div>
+                    <div class="prob-sol">즉각 처방: 광배근 폼롤링 자가이완, 흉추 회전 및 모빌리티 운동 선행</div>
+                </div>
+            </div>
+            <!-- 문제 3 -->
+            <div class="problem-item" id="p_1_3">
+                <input type="checkbox" class="prob-checkbox" id="cb_1_3" onchange="toggleProblem(1, 3)">
+                <div class="prob-body">
+                    <div class="prob-title">앉을 때 무릎이 안쪽으로 모임 (Knee Valgus)</div>
+                    <div class="prob-cause">원인: 고관절 외회전근(중둔근) 약화, 발 아치의 무너짐(평발화)</div>
+                    <div class="prob-sol">즉각 처방: 무릎에 미니 루프 밴드를 걸고 스쿼트 유도, 숏풋(Short-foot) 운동으로 아치 살리기</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 평가 2: 토 터치 -->
+    <div class="assessment-card" id="assess2_card">
+        <div class="assess-header">
+            <div class="assess-title">
+                <div class="icon-box blue">2</div>
+                <h3>토 터치 (Toe Touch)</h3>
+            </div>
+            <div class="score-selector">
+                <button class="score-btn active" data-assess="2" data-score="3" onclick="setScore(2, 3)">3점 (Good)</button>
+                <button class="score-btn" data-assess="2" data-score="2" onclick="setScore(2, 2)">2점 (Fair)</button>
+                <button class="score-btn" data-assess="2" data-score="1" onclick="setScore(2, 1)">1점 (Poor)</button>
+            </div>
+        </div>
+        <div class="assess-method">
+            <strong>측정 기준:</strong> 무릎을 완전히 편 채로 고정한 뒤, 목-등-허리 순서로 둥글게 말며 손끝으로 발끝을 터치 (힙 힌지 평가)
+        </div>
+        
+        <div class="problems-container">
+            <!-- 문제 1 -->
+            <div class="problem-item" id="p_2_1">
+                <input type="checkbox" class="prob-checkbox" id="cb_2_1" onchange="toggleProblem(2, 1)">
+                <div class="prob-body">
+                    <div class="prob-title">손끝이 정강이 또는 무릎 라인까지만 내려감</div>
+                    <div class="prob-cause">원인: 햄스트링(허벅지 뒤쪽) 또는 아킬레스건/종아리의 극심한 유연성 부족</div>
+                    <div class="prob-sol">즉각 처방: 엘리펀트 워크(Elephant Walk) 스트레칭 지도, 후면 사슬 전체 폼롤링</div>
+                </div>
+            </div>
+            <!-- 문제 2 -->
+            <div class="problem-item" id="p_2_2">
+                <input type="checkbox" class="prob-checkbox" id="cb_2_2" onchange="toggleProblem(2, 2)">
+                <div class="prob-body">
+                    <div class="prob-title">척추가 둥글게 굽지 못하고 뻣뻣한 일자로 내려감</div>
+                    <div class="prob-cause">원인: 기립근 과긴장, 척추 개별 분절 능력(구동성) 상실</div>
+                    <div class="prob-sol">즉각 처방: 캣카우(Cat-Cow) 스트레칭을 통한 척추 굴곡/신전 인지 운동</div>
+                </div>
+            </div>
+            <!-- 문제 3 -->
+            <div class="problem-item" id="p_2_3">
+                <input type="checkbox" class="prob-checkbox" id="cb_2_3" onchange="toggleProblem(2, 3)">
+                <div class="prob-body">
+                    <div class="prob-title">골반이 뒤로 빠지지 못하고 무게중심이 앞으로 쏠림</div>
+                    <div class="prob-cause">원인: 고관절 후방 이동 및 후면 체중 지지 감각(힙 힌지) 뇌 인지 부족</div>
+                    <div class="prob-sol">즉각 처방: 벽에서 반 걸음 앞으로 나와 엉덩이로 벽 터치하는 힌지 교정 연습</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 평가 3: 월 엔젤 -->
+    <div class="assessment-card" id="assess3_card">
+        <div class="assess-header">
+            <div class="assess-title">
+                <div class="icon-box blue">3</div>
+                <h3>월 엔젤 (Wall Angel)</h3>
+            </div>
+            <div class="score-selector">
+                <button class="score-btn active" data-assess="3" data-score="3" onclick="setScore(3, 3)">3점 (Good)</button>
+                <button class="score-btn" data-assess="3" data-score="2" onclick="setScore(3, 2)">2점 (Fair)</button>
+                <button class="score-btn" data-assess="3" data-score="1" onclick="setScore(3, 1)">1점 (Poor)</button>
+            </div>
+        </div>
+        <div class="assess-method">
+            <strong>측정 기준:</strong> 머리, 등, 엉덩이, 뒤꿈치를 벽에 완벽 밀착하고 팔을 L자로 벽에 붙인 채로 으쓱하지 않고 위로 슬라이딩
+        </div>
+        
+        <div class="problems-container">
+            <!-- 문제 1 -->
+            <div class="problem-item" id="p_3_1">
+                <input type="checkbox" class="prob-checkbox" id="cb_3_1" onchange="toggleProblem(3, 1)">
+                <div class="prob-body">
+                    <div class="prob-title">팔꿈치나 손등이 벽에서 자꾸 떨어짐</div>
+                    <div class="prob-cause">원인: 소흉근/대흉근 단축, 어깨관절 외회전 가동 범위 한계</div>
+                    <div class="prob-sol">즉각 처방: 가슴 앞쪽 및 쇄골 하부 스트레칭, 마사지볼을 활용한 소흉근 압박 이완</div>
+                </div>
+            </div>
+            <!-- 문제 2 -->
+            <div class="problem-item" id="p_3_2">
+                <input type="checkbox" class="prob-checkbox" id="cb_3_2" onchange="toggleProblem(3, 2)">
+                <div class="prob-body">
+                    <div class="prob-title">팔을 올릴 때 어깨가 귀 쪽으로 과하게 으쓱함</div>
+                    <div class="prob-cause">원인: 상부 승모근/견갑거근의 과도한 긴장, 견갑골 하강근(하부 승모근) 약화</div>
+                    <div class="prob-sol">즉각 처방: YTWL 동작 수행 (특히 어깨를 내리는 Y 레이즈와 W 홀드에 집중)</div>
+                </div>
+            </div>
+            <!-- 문제 3 -->
+            <div class="problem-item" id="p_3_3">
+                <input type="checkbox" class="prob-checkbox" id="cb_3_3" onchange="toggleProblem(3, 3)">
+                <div class="prob-body">
+                    <div class="prob-title">허리가 벽에서 크게 꺾이며 갈비뼈가 앞으로 들림 (★중요)</div>
+                    <div class="prob-cause">원인: 흉추/어깨 가동성 부족 보상을 위해 요추(허리)를 과신전 시킴 (코어 풀림)</div>
+                    <div class="prob-sol">즉각 처방: 360도 복압 호흡 강조. "갈비뼈를 바닥으로 닫아 벽에 등을 붙인 범위까지만 올라가세요."</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 종합 평가 결과 및 처방 -->
+    <h2 class="section-title">4. 종합 진단 및 맞춤형 운동 처방 <span>Total Diagnosis & Plan</span></h2>
+    <div class="plan-summary-card">
+        <!-- 점수 연동 판정판 -->
+        <div class="score-display-panel">
+            <h4>총 움직임 평가 점수</h4>
+            <div class="score-nums">
+                <span class="score-num-big" id="totalScore">9</span>
+                <span style="font-size: 1.2rem; font-weight:700; color:var(--text-sub);">/ 9점</span>
+                <span class="score-grade excellent" id="scoreGrade">우수 (바로 중량 트레이닝 가능)</span>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="input-group">
+                <label for="workoutPrescription">맞춤형 운동 처방 (10주 로드맵)</label>
+                <textarea id="workoutPrescription" class="text-area-input" style="height: 140px;">[1단계-정렬/호흡 (1~3주)] 360도 복압 호흡 감각 체득 및 부족한 흉추/발목 가동성 회복 스트레칭 최우선 배치.
+[2단계-패턴 안정화 (4~7주)] 빈 봉 및 밴드를 활용해 힙 힌지와 스쿼트의 완벽한 궤적 통제 연습.
+[3단계-점진적 과부하 (8~10주)] 체간 흔들림 없는 완벽한 자세 유지 한도 내에서 점진적으로 안전하게 중량 상승 추진.</textarea>
+            </div>
+            <div class="input-group">
+                <label for="trainerComment">회원님을 위한 트레이너 소견</label>
+                <textarea id="trainerComment" class="text-area-input" style="height: 140px;">오늘 움직임 평가 결과, 전반적인 근력은 좋으시나 발목과 흉추의 유연성 제한으로 스쿼트와 오버헤드 동작 시 관절에 스트레스가 누적될 위험이 높습니다. 본 수업에서는 통증 없이 근육에 자극을 100% 꽂는 통제 감각부터 순서대로 안전하게 길러 드리겠습니다.</textarea>
+            </div>
+        </div>
+
+        <div class="script-tip">
+            <strong>💬 신뢰감을 채워주는 오티 실전 클로징 멘트</strong><br>
+            "회원님, 병원에 가면 의사 선생님이 엑스레이부터 찍고 정밀하게 진단하듯이, 저 역시 회원님께 완벽한 운동 처방을 내리기 위해 움직임 엑스레이를 분석해 보았습니다. 오늘 몇몇 안 되는 동작들은 회원님 몸의 잠재적인 통증 경보 장치입니다. 이를 정확히 찾아내서 아프지 않고 완벽한 몸으로 고쳐 드리는 것이 저의 진짜 역할이니, 저만 믿고 10주간 안전하게 완수해 보시죠!"
+        </div>
+    </div>
+
+    <footer>
+        <p>© PT ACTIVATION STRATEGY • PROFESSIONAL CHECKLIST SHEET</p>
+    </footer>
+</div>
+
+<script>
+    // 전역 점수 객체
+    const scores = { 1: 3, 2: 3, 3: 3 };
+
+    // 페이지 로드 시 초기 진단
+    document.addEventListener("DOMContentLoaded", () => {
+        // 날짜 오늘로 자동 입력
+        const dateInput = document.getElementById("otDate");
+        if (dateInput) {
+            const today = new Date().toISOString().substring(0, 10);
+            dateInput.value = today;
+        }
+        calculateNutrition();
+        updateTotalScore();
+    });
+
+    // 영양 칼로리 계산 엔진 (Mifflin-St Jeor 수식 및 다이어트 칼로리)
+    function calculateNutrition() {
+        const gender = document.getElementById("gender").value;
+        const age = parseFloat(document.getElementById("age").value) || 30;
+        const height = parseFloat(document.getElementById("height").value) || 163;
+        const weight = parseFloat(document.getElementById("weight").value) || 60;
+        const activity = parseFloat(document.getElementById("activity").value) || 1.375;
+
+        if (isNaN(age) || isNaN(height) || isNaN(weight)) return;
+
+        // BMR 계산
+        let bmr = 0;
+        if (gender === "male") {
+            bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+        } else {
+            bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+        }
+
+        // TDEE 유지 칼로리
+        const tdee = bmr * activity;
+
+        // 다이어트 목표 칼로리 (유지 칼로리 대비 대략 15-20% 감량 혹은 400~500kcal 차감)
+        const dietCal = tdee - 450;
+
+        // 화면 갱신
+        document.getElementById("bmrValue").textContent = Math.round(bmr).toLocaleString();
+        document.getElementById("tdeeValue").textContent = Math.round(tdee).toLocaleString();
+        document.getElementById("dietCalValue").textContent = Math.round(dietCal).toLocaleString();
+
+        // 텍스트 영역 동적 업데이트 (트레이너의 식단 가이드)
+        const memberName = document.getElementById("memberName").value || "회원";
+        const dietText = `${memberName}님의 인바디 및 에너지 분석 결과, 하루 생명 유지에 필요한 최소 기초대사량은 ${Math.round(bmr)}kcal이며, 평소 활성을 고려한 유지 칼로리는 ${Math.round(tdee)}kcal입니다.\n\n요요 없이 성공적인 다이어트를 위한 하루 목표 권장 섭취량은 ${Math.round(dietCal)}kcal입니다. 굶지 않는 스마트한 3사 식단 배치를 강력 권장합니다.`;
+        
+        // 사용자가 이미 수정하지 않았을 때만 자동 작성하도록 개선
+        const textarea = document.getElementById("dietDirection");
+        if (textarea && (textarea.value.startsWith("인바디 분석") || textarea.value.includes("생명 유지"))) {
+            textarea.value = dietText;
+        }
+    }
+
+    // 움직임 점수 선택 기능
+    function setScore(assessNum, score) {
+        scores[assessNum] = score;
+
+        // 버튼 클래스 갱신
+        const buttons = document.querySelectorAll(`.score-btn[data-assess="${assessNum}"]`);
+        buttons.forEach(btn => {
+            const btnScore = parseInt(btn.getAttribute("data-score"));
+            if (btnScore === score) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+
+        // 카드 외관 붉은색 테두리 등의 시각적 가이드 추가
+        const card = document.getElementById(`assess${assessNum}_card`);
+        if (score === 1) {
+            card.style.borderLeft = "6px solid var(--danger-color)";
+        } else if (score === 2) {
+            card.style.borderLeft = "6px solid #f59e0b";
+        } else {
+            card.style.borderLeft = "1px solid var(--border-color)";
+        }
+
+        updateTotalScore();
+    }
+
+    // 문제 항목 체크 시 자동으로 카드 활성화 및 점수 깎기 가이드
+    function toggleProblem(assessNum, probNum) {
+        const checkbox = document.getElementById(`cb_${assessNum}_${probNum}`);
+        const pItem = document.getElementById(`p_${assessNum}_${probNum}`);
+        
+        if (checkbox.checked) {
+            pItem.classList.add("active");
+        } else {
+            pItem.classList.remove("active");
+        }
+
+        // 체크된 문제 수에 따라 자동으로 합리적인 추천 점수를 임시 적용하여 트레이너 업무 단축
+        const checkedCount = document.querySelectorAll(`.assessment-card[id="assess${assessNum}_card"] .prob-checkbox:checked`).length;
+        if (checkedCount >= 2) {
+            setScore(assessNum, 1); // 문제 2개 이상 체크 시 1점 추천
+        } else if (checkedCount === 1) {
+            setScore(assessNum, 2); // 문제 1개 체크 시 2점 추천
+        } else {
+            setScore(assessNum, 3); // 문제 없으면 3점
+        }
+    }
+
+    // 총점 합산 및 평가 등급 업데이트
+    function updateTotalScore() {
+        const total = scores[1] + scores[2] + scores[3];
+        document.getElementById("totalScore").textContent = total;
+
+        const gradeSpan = document.getElementById("scoreGrade");
+        
+        // 등급 분기
+        if (total >= 8) {
+            gradeSpan.textContent = "우수 (안전한 중량 훈련 적극 권장)";
+            gradeSpan.className = "score-grade excellent";
+        } else if (total >= 5) {
+            gradeSpan.textContent = "보통 (기초 관절 보강 및 하이브리드 교정 필요)";
+            gradeSpan.className = "score-grade fair";
+        } else {
+            gradeSpan.textContent = "불량 (가동성 극도 제한, 교정 전까지 중량 엄격 통제)";
+            gradeSpan.className = "score-grade poor";
+        }
+    }
+
+    // 카카오톡 / 문자 피드백 요약본 복사 엔진
+    function copyFeedbackSummary() {
+        const name = document.getElementById("memberName").value || "회원";
+        const date = document.getElementById("otDate").value || "";
+        const age = document.getElementById("age").value || "";
+        const height = document.getElementById("height").value || "";
+        const weight = document.getElementById("weight").value || "";
+        
+        const bmr = document.getElementById("bmrValue").textContent;
+        const tdee = document.getElementById("tdeeValue").textContent;
+        const dietCal = document.getElementById("dietCalValue").textContent;
+        const dietDirection = document.getElementById("dietDirection").value;
+        const workoutPrescription = document.getElementById("workoutPrescription").value;
+        const trainerComment = document.getElementById("trainerComment").value;
+
+        // 움직임 점수 및 발견된 리스크 파싱
+        const total = scores[1] + scores[2] + scores[3];
+        let gradeText = "";
+        if (total >= 8) gradeText = "🟢 우수 (안전 지대)";
+        else if (total >= 5) gradeText = "🟡 보통 (주의 지대)";
+        else gradeText = "🔴 불량 (위험 지대)";
+
+        // 7대 패턴 중 체크된 것들 파싱
+        const selectedMovements = [];
+        const moves = [
+            { id: "move_squat", name: "스쿼트" },
+            { id: "move_hinge", name: "힙힌지" },
+            { id: "move_lunge", name: "런지" },
+            { id: "move_vpush", name: "수직밀기" },
+            { id: "move_vpull", name: "수직당기기" },
+            { id: "move_hpush", name: "수평밀기" },
+            { id: "move_hpull", name: "수평당기기" }
+        ];
+        moves.forEach(m => {
+            if (document.getElementById(m.id).checked) {
+                selectedMovements.push(m.name);
+            }
+        });
+
+        // 3대 평가별 구체 리스크 수집
+        const risks = [];
+        // 스쿼트
+        if (document.getElementById("cb_1_1").checked) risks.push("- 오버헤드 스쿼트: 발목 가동성 부족 및 아킬레스건 단축");
+        if (document.getElementById("cb_1_2").checked) risks.push("- 오버헤드 스쿼트: 흉추 신전 부재로 인한 상체 쏟아짐");
+        if (document.getElementById("cb_1_3").checked) risks.push("- 오버헤드 스쿼트: 고관절 중둔근 약화로 인한 무릎 안쪽 꺾임");
+        // 토터치
+        if (document.getElementById("cb_2_1").checked) risks.push("- 토 터치: 햄스트링/종아리 유연성 극도 부족");
+        if (document.getElementById("cb_2_2").checked) risks.push("- 토 터치: 기립근 긴장으로 인한 척추 분절 불능");
+        if (document.getElementById("cb_2_3").checked) risks.push("- 토 터치: 힙 힌지 인지 부족 (골반 뒤로 밀기 실패)");
+        // 월엔젤
+        if (document.getElementById("cb_3_1").checked) risks.push("- 월 엔젤: 가슴 단축 및 어깨 외회전 범위 협소");
+        if (document.getElementById("cb_3_2").checked) risks.push("- 월 엔젤: 상부 승모근 과활성으로 인한 목/어깨 으쓱");
+        if (document.getElementById("cb_3_3").checked) risks.push("- 월 엔젤: 허리 과도 꺾임 및 갈비뼈 열림 보상 작용");
+
+        const riskSummary = risks.length > 0 ? risks.join("\n") : "- 특이사항 없는 훌륭한 움직임";
+
+        const textTemplate = `━━━━━━━━━━━━━━━━━━━━━
+[${name} 회원님 오티(OT) 평가 종합 리포트]
+━━━━━━━━━━━━━━━━━━━━━
+■ 진단 일자: ${date}
+■ 신체 스펙: ${height}cm / ${weight}kg / ${age}세
+
+🤖 [1단계] 에너지대사 & 식단 진단
+• 기초대사량 (BMR): ${bmr} kcal
+• 일일 유지 칼로리: ${tdee} kcal
+• 추천 다이어트 식단: ${dietCal} kcal
+• 핵심 식단 방향:
+${dietDirection}
+
+🏋️‍♂️ [2단계] 핵심 움직임 스캐닝 결과
+• 스크리닝 총합 점수: ${total}점 / 9점 (${gradeText})
+• 오늘 선택된 교정 필요 패턴: [${selectedMovements.join(", ")}]
+
+🚨 발견된 주요 몸의 제한 요소 (리스크):
+${riskSummary}
+
+🛡️ [3단계] 10주 전문 트레이닝 로드맵:
+${workoutPrescription}
+
+✍️ 담당 트레이너 최종 소견:
+${trainerComment}
+
+━━━━━━━━━━━━━━━━━━━━━
+"아프지 않고 건강하게 자극을 꽂는 최고의 몸, 함께 완성해 나가겠습니다!"
+━━━━━━━━━━━━━━━━━━━━━`;
+
+        navigator.clipboard.writeText(textTemplate)
+            .then(() => {
+                alert(`${name} 회원님의 오티 진단 요약본이 클립보드에 복사되었습니다!\n카카오톡 대화방에 붙여넣기(Ctrl+V) 하여 보내주세요.`);
+            })
+            .catch(err => {
+                console.error("복사 실패: ", err);
+                alert("클립보드 복사에 실패했습니다. 아래 텍스트를 수동으로 복사해 주세요:\n\n" + textTemplate);
+            });
+    }
+
+    // 폼 초기화 모달 노출
+    function resetForm() {
+        document.getElementById("resetModal").style.display = "flex";
+    }
+
+    // 초기화 모달 닫기
+    function closeResetModal() {
+        document.getElementById("resetModal").style.display = "none";
+    }
+
+    // 실제 초기화 수행
+    function executeReset() {
+        closeResetModal();
+        
+        document.getElementById("memberName").value = "";
+        document.getElementById("age").value = "30";
+        document.getElementById("gender").value = "female";
+        document.getElementById("height").value = "163";
+        document.getElementById("weight").value = "60";
+        document.getElementById("muscle").value = "23";
+        document.getElementById("fatPercent").value = "30";
+        document.getElementById("activity").value = "1.375";
+
+        // 체크박스들 원상태
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(cb => {
+            if (cb.id === "move_squat" || cb.id === "move_hinge" || cb.id === "core_stretch" || cb.id === "core_hang") {
+                cb.checked = true;
+            } else {
+                cb.checked = false;
+            }
+        });
+
+        // 문제 아이템 리셋
+        document.querySelectorAll(".problem-item").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        // 점수 리셋
+        setScore(1, 3);
+        setScore(2, 3);
+        setScore(3, 3);
+
+        calculateNutrition();
+        updateTotalScore();
+    }
+</script>
+
+</body>
+</html>
